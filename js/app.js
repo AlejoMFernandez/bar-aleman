@@ -60,7 +60,7 @@
     var a = ahoraBA();
     var f = $('.js-fecha'); if (f) f.textContent = cap(DIAS[a.getDay()]) + ' ' + a.getDate() + ' de ' + MESES[a.getMonth()] + ' de ' + a.getFullYear();
     var y = $('.js-anio'); if (y) y.textContent = 'Año ' + (a.getFullYear() - 1908);
-    var hoyRito = a.getDay() === 1 ? null : a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : a.getDate() === 3 && a.getMonth() === 4 ? 'Hoy es el día de la milanesa' : (a.getDate() === 25 && a.getMonth() === 4) || (a.getDate() === 9 && a.getMonth() === 6) ? 'Hoy hay locro y empanadas' : null;
+    var hoyRito = a.getDay() === 1 ? null : (a.getDate() === 25 && a.getMonth() === 4) || (a.getDate() === 9 && a.getMonth() === 6) ? 'Hoy hay locro y empanadas' : a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : a.getDate() === 3 && a.getMonth() === 4 ? 'Hoy es el día de la milanesa' : (a.getDate() === 25 && a.getMonth() === 4) || (a.getDate() === 9 && a.getMonth() === 6) ? 'Hoy hay locro y empanadas' : null;
     var ul = $('.diario__hoy');
     if (hoyRito && ul) { var li = ul.children[1]; li.innerHTML = '<b>Noticia del día</b>'; li.appendChild(document.createTextNode(hoyRito)); li.classList.add('noticia'); }
     var es = estadoTexto(a);
@@ -116,7 +116,7 @@
   };
   var GUSTO = {
     napo: { id: 'mila-napo', nombre: 'Napolitana', det: 'Salsa, jamón, queso y papas', precios: { p1: 19900, p2: 34900, p3: 46900, p4: 58900 } },
-    fuga: { id: 'mila-fuga', nombre: 'Fugazzeta', det: 'Queso, cebolla dorada y papas', precios: { p1: 21900, p2: 36900, p3: 48900, p4: 60900 } }
+    fuga: { id: 'mila-fuga', nombre: 'Fugazzeta', det: 'Queso, cebolla y papas', precios: { p1: 21900, p2: 36900, p3: 48900, p4: 60900 } }
   };
   BA.preciosMila = function (prods) {
     Object.keys(GUSTO).forEach(function (g) {
