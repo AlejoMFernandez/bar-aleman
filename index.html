@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bar Alemán · Bodegón y cervecería en Villa Devoto desde 1908</title>
+<meta name="description" content="Milanesas gigantes desde 1908. Mirá la carta, reservá tu mesa o pedí para llevar. Av. San Martín 5992, Villa Devoto.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bar Alemán">
+<meta property="og:url" content="https://bar-aleman.vercel.app/">
+<meta property="og:title" content="Bar Alemán · Bodegón y cervecería en Villa Devoto">
+<meta property="og:description" content="Milanesas gigantes desde 1908. Mirá la carta, reservá tu mesa o pedí para llevar.">
+<meta property="og:image" content="https://bar-aleman.vercel.app/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Bar Alemán: acá nadie se va con hambre. La milanesa napolitana gigante.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bar-aleman.vercel.app/img/og.jpg?v=1">
+<meta name="theme-color" content="#7A1F1F">
+<link rel="icon" href="img/favicon.png">
+<script>
+  (function(){var d=document.documentElement;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && new URLSearchParams(location.search).get('intro')!=='0') d.classList.add('con-intro');})();
+</script>
+<link rel="preload" href="fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unifrakturmaguntia-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/napo-77.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/fuentes.css?v=1">
+<link rel="stylesheet" href="kit/kit.css?v=1">
+<link rel="stylesheet" href="kit/mapa.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro__bandeja">
+    <img class="intro__logo" src="img/logo-crema.svg" alt="" width="409" height="188">
+    <p class="intro__desde">Desde 1908</p>
+  </div>
+</div>
+
+<header class="barra" data-tono="claro">
+  <a class="barra__logo" href="#inicio" aria-label="Bar Alemán, inicio">
+    <img class="logo-osc" src="img/logo-bordo.svg" alt="Bar Alemán" width="409" height="188">
+    <img class="logo-cla" src="img/logo-crema.svg" alt="" width="409" height="188">
+  </a>
+  <div class="barra__acc">
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <button class="cinta cinta--chica barra__res" type="button" data-kit-open="reservas">Reservá tu mesa</button>
+  </div>
+</header>
+
+<nav id="menu" class="menu" aria-label="Secciones" hidden>
+  <ul>
+    <li><a href="#milanesometro">El milanesómetro</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+    <li><a href="#carta">La carta</a></li>
+    <li><a href="#dias">Los días del Alemán</a></li>
+    <li><a href="#historia">Desde 1908</a></li>
+    <li><a href="#llegar">Cómo llegar</a></li>
+  </ul>
+  <p class="menu__pie"><span>Av. San Martín 5992 · Villa Devoto</span><span>Martes a domingo de 12:00 a 00:00 hs</span></p>
+  <button class="menu__x" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</nav>
+
+<main>
+  <!-- ============ HERO: EL DIARIO DEL ALEMÁN ============ -->
+  <section id="inicio" class="heroB" data-tono="claro" aria-labelledby="hB-t">
+    <div class="diario">
+      <div class="diario__cabeza">
+        <p class="diario__mini"><span>Villa Devoto</span><span>Fundado en 1908</span><span class="js-anio">Año 118</span></p>
+        <p class="diario__nombre">El Alemán</p>
+        <p class="diario__linea"><span class="js-fecha">&nbsp;</span><span class="estado js-estado"><i></i> Martes a domingo de 12:00 a 00:00 hs</span></p>
+      </div>
+      <h1 id="hB-t" class="diario__t">Acá nadie se va con hambre</h1>
+      <div class="diario__cuerpo">
+        <div class="diario__col diario__col--izq">
+          <p class="diario__vol">La milanesa más grande de Devoto</p>
+          <p>Mil milanesas por mes salen de esta esquina de San Martín y Pedro Morán. La napolitana llega con corona de papas soufflé y se comparte entre cuatro. Desde 1908, con la misma regla.</p>
+          <blockquote class="diario__cita">“El bodegón más famoso del barrio.”<cite>Time Out</cite></blockquote>
+          <p class="diario__prensa"><b>Salió en</b>Cronista · C5N · Minuto Uno · Canal 26 · Infogastronómica</p>
+        </div>
+        <figure class="diario__foto">
+          <div class="diario__marco">
+            <img src="img/napo-77.webp" srcset="img/napo-77-s.webp 560w, img/napo-77.webp 900w" sizes="(min-width: 900px) 34vw, 92vw" width="900" height="1600" fetchpriority="high" decoding="async" alt="La milanesa napolitana gigante con papas soufflé llegando a la mesa" data-kit-ph="no">
+          </div>
+          <figcaption>La napolitana para cuatro, recién servida.</figcaption>
+        </figure>
+        <div class="diario__col diario__col--der">
+          <p class="diario__vol">Edición del día</p>
+          <ul class="diario__hoy">
+            <li><b>Martes a domingo</b> 12:00 a 00:00 hs</li>
+            <li><b>Lunes</b> cerrado</li>
+            <li><b>Av. San Martín 5992</b> esq. Pedro Morán</li>
+          </ul>
+          <button class="cinta cinta--bordo" type="button" data-kit-open="reservas">Reservá tu mesa</button>
+          <a class="subraya" href="#carta">Pedí para llevar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WOW: EL MILANESÓMETRO ============ -->
+  <section id="milanesometro" class="wow" data-tono="oscuro" aria-labelledby="wow-t">
+    <p class="kicker sv">El milanesómetro</p>
+    <h2 id="wow-t" class="wow__t sv" style="--d:1">¿Para cuántos es?</h2>
+    <div class="mila" data-n="4" data-g="napo">
+      <div class="mila__escena">
+        <div class="mila__cubiertos" aria-hidden="true">
+          <span class="cub" data-i="1"></span><span class="cub" data-i="2"></span><span class="cub" data-i="3"></span><span class="cub" data-i="4"></span>
+        </div>
+        <div class="mila__plato" role="slider" tabindex="0" aria-label="Para cuántas personas es la milanesa" aria-valuemin="1" aria-valuemax="4" aria-valuenow="4" aria-valuetext="Para 4">
+          <div class="mila__giro">
+            <img class="mila__img" data-g="napo" src="img/mila-napo.webp" alt="Milanesa napolitana gigante con papas soufflé" width="690" height="474" draggable="false" data-kit-ph="no">
+            <img class="mila__img" data-g="fuga" src="img/mila-fuga.webp" alt="Milanesa fugazzeta gigante con papas" width="709" height="513" draggable="false" loading="lazy" data-kit-ph="no">
+          </div>
+          <span class="mila__tirador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></svg></span>
+          <span class="mila__invita" aria-hidden="true">Estirala</span>
+        </div>
+        <div class="tag" aria-live="polite">
+          <div class="tag__gusto" role="tablist" aria-label="Gusto">
+            <button type="button" role="tab" data-g="napo" aria-selected="true">Napolitana</button>
+            <button type="button" role="tab" data-g="fuga" aria-selected="false">Fugazzeta</button>
+          </div>
+          <div class="tag__para" role="group" aria-label="Para cuántos">
+            <span>Para</span>
+            <button type="button" data-n="1" aria-pressed="false">1</button>
+            <button type="button" data-n="2" aria-pressed="false">2</button>
+            <button type="button" data-n="3" aria-pressed="false">3</button>
+            <button type="button" data-n="4" aria-pressed="true">4</button>
+          </div>
+          <p class="tag__frase js-frase">La gigante. La que se comparte entre cuatro.</p>
+          <p class="tag__det"><b class="js-precio">$58.900</b> · <span class="js-gnombre">Salsa, jamón, queso y papas</span></p>
+          <div class="tag__acc">
+            <button type="button" class="cinta cinta--bordo js-sumar">Sumar al pedido</button>
+            <button type="button" class="subraya js-reservar">Mesa para 4</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESERVAS ============ -->
+  <section id="reservas" class="res" data-tono="claro" aria-labelledby="res-t">
+    <div class="toldo" aria-hidden="true"></div>
+    <div class="res__in">
+      <figure class="res__foto sv">
+        <img src="img/salon.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Una mesa brindando en el salón, con las cortinas naranjas de fondo">
+      </figure>
+      <div class="res__txt">
+        <p class="kicker kicker--bordo sv">Viernes y sábado</p>
+        <h2 id="res-t" class="h2 sv" style="--d:1">El finde se llena.</h2>
+        <p class="lead sv" style="--d:2">Salón, patio cervecero bajo las palmeras y mesas para 2 o para 14. Pedí la tuya acá: queda en el panel del local y te confirman por WhatsApp.</p>
+        <div class="res__acc sv" style="--d:3">
+          <button class="cinta cinta--bordo cinta--grande" type="button" data-kit-open="reservas">Reservá tu mesa</button>
+          <p class="res__tel">o llamá al <a href="tel:+541145010814">4501-0814</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARTA ============ -->
+  <section id="carta" class="carta" data-tono="oscuro" aria-labelledby="carta-t">
+    <div class="carta__cab">
+      <p class="kicker sv">La carta</p>
+      <h2 id="carta-t" class="h2 h2--cla sv" style="--d:1">Elegí tu jugador.</h2>
+      <p class="carta__nota sv" style="--d:2">Para llevar o para mandar a casa: armás el pedido y le llega al local por WhatsApp. <a href="carta/">Ver la carta completa</a></p>
+    </div>
+    <div class="hoja sv" style="--d:2">
+      <div data-kit="carta" id="carta-local"></div>
+      <p class="hoja__pie">Precios de referencia de la demo · el local los cambia desde su panel</p>
+    </div>
+  </section>
+
+  <!-- ============ LOS DÍAS DEL ALEMÁN ============ -->
+  <section id="dias" class="dias" data-tono="claro" aria-labelledby="dias-t">
+    <div class="dias__cab">
+      <p class="kicker kicker--bordo sv">Los días del Alemán</p>
+      <h2 id="dias-t" class="h2 sv" style="--d:1">Hay fechas que no se negocian.</h2>
+      <p class="dias__prox sv js-prox" style="--d:2">&nbsp;</p>
+    </div>
+    <div class="dias__fila js-dias" role="list"></div>
+  </section>
+
+  <!-- ============ DESDE 1908 ============ -->
+  <section id="historia" class="hist" data-tono="oscuro" aria-labelledby="hist-t">
+    <div class="hist__in">
+      <div class="hist__fotos">
+        <figure class="hist__chapa sv"><img src="img/chapa.webp" width="1000" height="714" loading="lazy" decoding="async" alt="El cartel enlozado de la puerta: Bar Alemán, restaurante y cervecería de J. M. Lanas y C. Tomasello"></figure>
+        <figure class="hist__fachada sv" style="--d:2"><img src="img/fachada.webp" width="900" height="1125" loading="lazy" decoding="async" alt="La esquina de San Martín y Pedro Morán con el toldo rojo y la palmera"></figure>
+      </div>
+      <div class="hist__txt">
+        <p class="kicker sv">Desde 1908</p>
+        <h2 id="hist-t" class="h2 h2--cla sv" style="--d:1">118 años en la misma esquina.</h2>
+        <ol class="hitos">
+          <li class="sv" style="--d:2"><span class="hitos__a">1908</span><p>Abre como cervecería, con cancha de bochas, en San Martín y Pedro Morán.</p></li>
+          <li class="sv" style="--d:3"><span class="hitos__a">La guerra</span><p>Le cambian el nombre a “Restaurante San Martín”. No pegó: para el barrio siguió siendo el Alemán.</p></li>
+          <li class="sv" style="--d:4"><span class="hitos__a">Hoy</span><p>Mil milanesas por mes, las salchichas con chucrut de siempre y los mozos de toda la vida.</p></li>
+        </ol>
+      </div>
+    </div>
+    <p class="prensa"><span>Salió en</span> Time Out · Cronista · C5N · Minuto Uno · Canal 26 · Infogastronómica</p>
+  </section>
+
+  <!-- ============ CÓMO LLEGAR ============ -->
+  <section id="llegar" class="llegar" data-tono="claro" aria-labelledby="llegar-t">
+    <div class="llegar__in">
+      <div class="llegar__txt">
+        <p class="kicker kicker--bordo sv">Cómo llegar</p>
+        <h2 id="llegar-t" class="h2 sv" style="--d:1">San Martín y Pedro Morán.</h2>
+        <p class="llegar__dir sv" style="--d:2">Av. San Martín 5992, Villa Devoto</p>
+        <ul class="horas sv" style="--d:3">
+          <li><b>Martes a domingo</b><span>12:00 a 00:00 hs</span></li>
+          <li><b>Lunes</b><span>Cerrado</span></li>
+        </ul>
+        <p class="estado estado--claro js-estado2 sv" style="--d:3"><i></i> <span>&nbsp;</span></p>
+        <p class="llegar__como sv" style="--d:4">Tren Urquiza: estación El Libertador, a 3 cuadras. Colectivos 24, 57, 78, 105, 110, 134 y 146.</p>
+        <div class="llegar__acc sv" style="--d:4">
+          <a class="cinta cinta--bordo" href="https://wa.me/5491128814997?text=Hola%20Bar%20Alem%C3%A1n!" target="_blank" rel="noopener">WhatsApp de reservas</a>
+          <a class="subraya" href="tel:+541145010814">4501-0814</a>
+        </div>
+      </div>
+      <div class="mapa sv" style="--d:2" data-kit-mapa data-lat="-34.5957776" data-lng="-58.5008512" data-zoom="16"
+           data-nombre="Bar Alemán" data-direccion="Av. San Martín 5992, Villa Devoto" data-filtro="sepia(.28) saturate(.75)" data-globo-alto="66">
+        <template data-kit-mapa-pin><div class="pin"><img src="img/isotipo.svg" alt="" width="114" height="150"></div></template>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" data-tono="oscuro">
+  <div class="pie__in">
+    <img class="pie__logo" src="img/logo-crema.svg" alt="Bar Alemán" width="409" height="188" loading="lazy">
+    <div class="pie__datos">
+      <p>Av. San Martín 5992, Villa Devoto</p>
+      <p>Martes a domingo de 12:00 a 00:00 hs</p>
+      <p><a href="https://www.instagram.com/baralemandevoto/" target="_blank" rel="noopener">@baralemandevoto</a> · <a href="carta/">La carta</a></p>
+    </div>
+  </div>
+  <p class="pie__cred">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+</footer>
+
+<div class="toast" role="status" hidden></div>
+<script src="js/app.js?v=3"></script>
+<script type="module" src="js/kit-init.js?v=1"></script>
+</body>
+</html>
