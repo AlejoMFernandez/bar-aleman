@@ -210,7 +210,7 @@
     "nombre": "Milanesa fugazzeta gigante",
     "descripcion": "Queso que se estira, cebolla dorada y papas.",
     "precio": null,
-    "foto": "img/c-fuga.webp",
+    "foto": "img/c-fuga.webp?v=2",
     "variantes": [
      {
       "id": "p1",

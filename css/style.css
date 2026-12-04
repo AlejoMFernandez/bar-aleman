@@ -132,7 +132,7 @@ html.sin-js .sv{opacity:1;transform:none}
 @media (min-width:900px) and (max-height:760px){.diario__nombre{font-size:clamp(54px,7vw,104px)}.diario__t{font-size:clamp(32px,4.4vw,66px)}.diario__col{font-size:15px}.diario__prensa{display:none}}
 
 /* ================= WOW: EL MILANESÓMETRO ================= */
-.wow{background:var(--bordo);color:var(--crema);min-height:100svh;height:100svh;display:flex;flex-direction:column;align-items:center;
+.wow{scroll-margin-top:0;background:var(--bordo);color:var(--crema);min-height:100svh;height:100svh;display:flex;flex-direction:column;align-items:center;
   padding:calc(var(--barra) + clamp(12px,3vh,36px)) var(--pad) clamp(24px,4vh,48px);gap:6px;text-align:center}
 .wow__t{margin:0;font:800 clamp(34px,5vw,76px)/1.02 var(--t);letter-spacing:-.025em}
 .wow .mila{flex:1;min-height:0;display:flex;width:100%;max-width:1320px}
@@ -140,6 +140,7 @@ html.sin-js .sv{opacity:1;transform:none}
 .mila__plato{position:absolute;left:var(--cx);top:var(--cy);width:var(--pw);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pw)/-2);
   transform:scale(var(--s));transition:transform .7s var(--srv);touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
 .mila.arrastra .mila__plato{transition:none;cursor:grabbing}
+.wow__ref{margin:0;font-size:13px;color:var(--crema);opacity:.75}
 .mila__giro{position:absolute;inset:0;transition:transform .7s var(--srv)}
 .mila__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(20,5,5,.45));
   opacity:0;transition:opacity .35s ease;pointer-events:none;-webkit-user-drag:none}
@@ -187,7 +188,7 @@ html.sin-js .sv{opacity:1;transform:none}
 @media (min-width:900px){.tag{left:var(--tagx);top:50%;margin-top:-146px}}
 @media (max-width:899px){
   .mila__escena{display:flex;flex-direction:column;justify-content:flex-end}
-  .tag{position:relative;width:100%;max-width:420px;height:258px;margin:0 auto;padding:16px 16px 14px;gap:8px}
+  .tag{position:relative;width:100%;max-width:420px;height:258px;margin:0 auto;padding:16px 16px 14px;gap:8px;flex:none}
   .tag__frase{font-size:15px}
   .tag__acc .cinta{padding:12px 16px}
   .mila__tirador{width:48px;height:48px;margin-top:-24px;right:-3%}
@@ -276,7 +277,9 @@ html.sin-js .sv{opacity:1;transform:none}
   .it-side{grid-area:s;flex-direction:row;align-items:center;justify-content:space-between;min-width:0}
   .it-var{grid-area:v;flex-wrap:nowrap}
   .it-var__opts{flex-wrap:nowrap}
-  .wow{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .wow{padding-bottom:calc(76px + env(safe-area-inset-bottom));height:auto;min-height:100svh}
+  .wow .mila{flex:none}
+  .mila__escena{flex:none;width:100%;height:max(540px,calc(100svh - 290px))}
 }
 .pill-off .kit-demo-pill{opacity:0!important;pointer-events:none;transform:translateY(24px)!important}
 

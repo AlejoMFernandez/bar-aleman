@@ -60,6 +60,9 @@
     var a = ahoraBA();
     var f = $('.js-fecha'); if (f) f.textContent = cap(DIAS[a.getDay()]) + ' ' + a.getDate() + ' de ' + MESES[a.getMonth()] + ' de ' + a.getFullYear();
     var y = $('.js-anio'); if (y) y.textContent = 'Año ' + (a.getFullYear() - 1908);
+    var hoyRito = a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : null;
+    var ul = $('.diario__hoy');
+    if (hoyRito && ul) { var li = document.createElement('li'); li.innerHTML = '<b>Noticia del día</b>'; li.appendChild(document.createTextNode(hoyRito)); ul.prepend(li); }
     var es = estadoTexto(a);
     var e = $('.js-estado'); if (e) { e.classList.toggle('cerrado', !es.ab); e.lastChild.textContent = ' ' + es.t; }
     var e2 = $('.js-estado2'); if (e2) { e2.classList.toggle('cerrado', !es.ab); $('span', e2).textContent = es.t; }
@@ -132,9 +135,9 @@
       var w = esc.clientWidth, h = esc.clientHeight, pw, cx, cy;
       if (!w || !h) return;
       if (movil.matches) {
-        var area = h - tag.offsetHeight + 34;
-        pw = Math.min(w * 0.84, (area - 8) / 0.95, 560);
-        cx = w / 2; cy = area / 2 + pw * 0.1;
+        var area = h - tag.offsetHeight - 14;            // lo que queda arriba de la etiqueta
+        pw = Math.min(w * 0.84, (area - 60) / 0.84, 560); // cubiertos arriba (0,48·pw) + plato y molde abajo (0,36·pw + 44)
+        cx = w / 2; cy = 0.48 * pw + 16 + Math.max(0, (area - (0.84 * pw + 60)) / 2);
       } else {
         // la etiqueta va siempre al costado de la milanesa grande: nunca pisa el plato ni el tirador
         pw = Math.min(h * 0.9, (w - 352 - 72) / 1.22, 980);
@@ -195,22 +198,33 @@
     var arr = null;
     plato.addEventListener('pointerdown', function (e) {
       var r = plato.getBoundingClientRect();
-      arr = { cx: r.left + r.width / 2, pw: parseFloat(esc.style.getPropertyValue('--pw')) };
-      plato.setPointerCapture(e.pointerId);
-      m.classList.add('arrastra', 'tocada');
-      e.preventDefault();
+      arr = { x0: e.clientX, y0: e.clientY, dir: e.clientX >= r.left + r.width / 2 ? 1 : -1, s0: ESC[n],
+              pw: parseFloat(esc.style.getPropertyValue('--pw')), id: e.pointerId, activo: e.pointerType === 'mouse' };
+      if (arr.activo) { plato.setPointerCapture(e.pointerId); m.classList.add('arrastra', 'tocada'); e.preventDefault(); }
     });
     plato.addEventListener('pointermove', function (e) {
       if (!arr) return;
-      var s = Math.max(0.45, Math.min(1.06, Math.abs(e.clientX - arr.cx) / (arr.pw / 2)));
+      var dx = e.clientX - arr.x0, dy = e.clientY - arr.y0;
+      if (!arr.activo) {
+        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { arr = null; return; }   // está scrolleando
+        if (Math.abs(dx) < 10) return;
+        arr.activo = true; arr.x0 = e.clientX;
+        try { plato.setPointerCapture(e.pointerId); } catch (er) {}
+        m.classList.add('arrastra', 'tocada'); dx = 0;
+      }
+      var s = Math.max(0.45, Math.min(1.06, arr.s0 + arr.dir * dx / (arr.pw / 2)));
       esc.style.setProperty('--s', s);
       var cerca = 1, d = 9;
       for (var k = 1; k <= 4; k++) { var dd = Math.abs(ESC[k] - s); if (dd < d) { d = dd; cerca = k; } }
       if (cerca !== n) { n = cerca; pintar(); }
     });
-    function soltar() { if (!arr) return; arr = null; m.classList.remove('arrastra'); poner(n, false); servir(); }
+    function soltar() {
+      if (!arr) return;
+      var fue = arr.activo; arr = null;
+      if (fue) { m.classList.remove('arrastra'); poner(n, false); servir(); }
+    }
     plato.addEventListener('pointerup', soltar);
-    plato.addEventListener('pointercancel', soltar);
+    plato.addEventListener('pointercancel', function () { if (arr && !arr.activo) { arr = null; return; } soltar(); });
     plato.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { m.classList.add('tocada'); poner(n + 1); e.preventDefault(); }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { m.classList.add('tocada'); poner(n - 1); e.preventDefault(); }
@@ -224,7 +238,7 @@
       prox: function (d) { var x = new Date(d); for (var i = 0; i < 400; i++) { var m = x.getMonth(); if (x.getDay() === 4 && m >= 3 && m <= 8) return x; x.setDate(x.getDate() + 1); } } },
     { id: 'noquis', cuando: 'Cada 29', que: 'Ñoquis caseros', foto: 'img/r-noquis.webp', alt: 'Ñoquis con salsa en cazuela',
       prox: function (d) { var x = new Date(d); for (var i = 0; i < 70; i++) { if (x.getDate() === 29) return x; x.setDate(x.getDate() + 1); } } },
-    { id: 'mila', cuando: '3 de mayo', que: 'Día de la milanesa', foto: 'img/r-mila.webp', alt: 'La milanesa napolitana gigante llegando a la mesa',
+    { id: 'mila', cuando: '3 de mayo', que: 'Día de la milanesa', foto: 'img/r-mila.webp', alt: 'Milanesa gigante con jamón, salsa blanca y papas fritas',
       prox: function (d) { var x = new Date(d.getFullYear(), 4, 3); if (x < d) x = new Date(d.getFullYear() + 1, 4, 3); return x; } },
     { id: 'locro', cuando: '25 de mayo y 9 de julio', que: 'Locro y empanadas', foto: 'img/r-locro.webp', alt: 'Locro casero servido con cucharón',
       prox: function (d) { var c = [new Date(d.getFullYear(), 4, 25), new Date(d.getFullYear(), 6, 9), new Date(d.getFullYear() + 1, 4, 25)]; return c.find(function (x) { return x >= d; }); } }
@@ -267,9 +281,9 @@
     var vis = {};
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { vis[en.target.id] = en.intersectionRatio > 0.12; });
-      html.classList.toggle('pill-off', !!vis.inicio || (movil.matches && (vis.milanesometro || vis.carta)));
+      html.classList.toggle('pill-off', !!(vis.inicio || vis.milanesometro || vis.carta || vis.dias));
     }, { threshold: [0, 0.12, 0.5] });
-    ['inicio', 'milanesometro', 'carta'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    ['inicio', 'milanesometro', 'carta', 'dias'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
   try { pildora(); } catch (e) { console.error(e); }
   try { fechaYEstado(); } catch (e) { console.error(e); }

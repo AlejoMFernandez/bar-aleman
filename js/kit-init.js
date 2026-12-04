@@ -5,7 +5,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 const ESTRELLAS = {
-  milanesas: { foto: 'img/mila-napo.webp', w: 690, h: 474, recorte: true, alt: 'La milanesa napolitana gigante' },
+  milanesas: { foto: 'img/e-milanesas.webp', w: 720, h: 900, alt: 'La fugazzeta gigante con el queso estirándose' },
   pastas: { foto: 'img/e-pastas.webp', w: 720, h: 900, alt: 'Fucciles caseros al roquefort' },
   alemanes: { foto: 'img/e-olla.webp', w: 720, h: 900, alt: 'Goulash de lomo con ñoquis' },
   postres: { foto: 'img/e-postres.webp', w: 720, h: 900, alt: 'Banana split gigante' },
