@@ -52,7 +52,7 @@
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function estadoTexto(a) {
     var lunes = a.getDay() === 1, h = a.getHours();
-    if (lunes) return { ab: false, t: 'Hoy lunes cerramos · abrimos el martes a las 12:00 hs' };
+    if (lunes) return { ab: false, t: 'Hoy cerrado · abrimos el martes a las 12 hs' };
     if (h >= 12) return { ab: true, t: 'Abierto ahora · hasta las 00:00 hs' };
     return { ab: false, t: 'Hoy abrimos a las 12:00 hs' };
   }
@@ -122,6 +122,7 @@
     Object.keys(GUSTO).forEach(function (g) {
       var p = prods.find(function (x) { return x.id === GUSTO[g].id; });
       if (p && p.variantes) p.variantes.forEach(function (v) { if (v.precio != null) GUSTO[g].precios[v.id] = v.precio; });
+      GUSTO[g].off = !p || p.disponible === false || p.stock === 0;
     });
     if (BA.pintarMila) BA.pintarMila();
   };
@@ -163,6 +164,11 @@
       $('.js-gnombre', m).textContent = g.det;
       $('.js-precio', m).textContent = plata.format(g.precios['p' + n]);
       $('.js-reservar', m).textContent = 'Mesa para ' + n;
+      var sb = $('.js-sumar', m);
+      m.classList.toggle('agotada', !!g.off);
+      sb.disabled = !!g.off;
+      sb.textContent = g.off ? 'Hoy no hay' : 'Sumar al pedido';
+      $$('.tag__gusto button', m).forEach(function (b) { b.classList.toggle('no-hay', !!GUSTO[b.dataset.g].off); });
     }
     BA.pintarMila = pintar;
     function poner(nuevo, suave) {
@@ -188,6 +194,7 @@
     $$('.tag__gusto button', m).forEach(function (b) { b.addEventListener('click', function () { m.classList.add('tocada'); gusto(b.dataset.g); }); });
     $('.js-sumar', m).addEventListener('click', function (e) {
       var g = GUSTO[m.dataset.g], btn = e.currentTarget;
+      if (g.off) return;
       conKit(function (kit) { kit.carrito.agregar(g.id, 1, { variante: 'p' + n, origen: btn }); });
       toast('Sumaste una ' + g.nombre.toLowerCase() + ' para ' + n + ' a tu pedido');
     });
@@ -282,6 +289,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { vis[en.target.id] = en.intersectionRatio > 0.12; });
       html.classList.toggle('pill-off', !!(vis.inicio || vis.milanesometro || vis.carta || vis.dias));
+      html.classList.toggle('fab-off', !!vis.milanesometro);
     }, { threshold: [0, 0.12, 0.5] });
     ['inicio', 'milanesometro', 'carta', 'dias'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }

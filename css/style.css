@@ -278,12 +278,18 @@ html.sin-js .sv{opacity:1;transform:none}
   .it-foto{grid-area:f;width:64px;height:64px}
   .it-body{grid-area:b}
   .it-side{grid-area:s;flex-direction:row;align-items:center;justify-content:space-between;min-width:0}
-  .it-var{grid-area:v;flex-wrap:nowrap}
-  .it-var__opts{flex-wrap:nowrap}
+  .it-var{grid-area:v;flex-wrap:nowrap;align-items:flex-start}
+  .it-var__opts{flex-wrap:wrap;min-width:0;flex:1}
+  .it-var__opts button{white-space:nowrap}
   .wow{padding-bottom:calc(76px + env(safe-area-inset-bottom));height:auto;min-height:100svh}
   .wow .mila{flex:none}
   .mila__escena{flex:none;width:100%;height:max(540px,calc(100svh - 290px))}
 }
+@media (max-width:899px){.fab-off .kit-fab{opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .25s,transform .25s}}
+.mila.agotada .mila__giro{filter:grayscale(.85) opacity(.55)}
+.mila.agotada .mila__escena::after{content:'Hoy no hay';position:absolute;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%) rotate(-12deg);font:400 clamp(30px,6vw,60px)/1 var(--f);color:var(--rojo);border:4px double var(--rojo);padding:10px 22px;background:rgba(243,236,220,.82);pointer-events:none;z-index:3}
+.js-sumar:disabled{opacity:.55;cursor:not-allowed}
+.tag__gusto button.no-hay{text-decoration:line-through;opacity:.6}
 .pill-off .kit-demo-pill{opacity:0!important;pointer-events:none;transform:translateY(24px)!important}
 
 /* ================= LOS DÍAS ================= */
@@ -345,7 +351,7 @@ html.sin-js .sv{opacity:1;transform:none}
 @media (min-width:900px){.llegar__in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.mapa{height:auto;min-height:520px}}
 
 /* ================= PIE ================= */
-.pie{background:var(--tinta);color:var(--crema);padding:clamp(48px,7vw,90px) var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.pie{background:var(--tinta);color:var(--crema);padding:clamp(48px,7vw,90px) var(--pad) calc(150px + env(safe-area-inset-bottom))}
 .pie__in{max-width:var(--max);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
 .pie__logo{width:200px}
 .pie__datos p{margin:0 0 6px;font-size:15px}
