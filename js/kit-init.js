@@ -81,7 +81,7 @@ document.addEventListener('kit:carta', (e) => {
     const fig = document.createElement('figure');
     fig.className = 'estrella' + (s.recorte ? ' estrella--recorte' : '');
     fig.innerHTML = `<div class="estrella__foto"><img src="${s.foto}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async" alt="${esc(s.alt)}"></div>
-      <figcaption><p class="estrella__t">${esc(tab ? tab.textContent : '')}</p><p class="estrella__n">${n} ${n === 1 ? 'plato' : 'platos'}${cat === 'milanesas' ? ' · de 1 a 4 personas' : ''}</p></figcaption>`;
+      <figcaption><p class="estrella__t">${esc(tab ? tab.textContent : '')}</p><p class="estrella__n">${n} ${cat === 'bebidas' ? (n === 1 ? 'opción' : 'opciones') : (n === 1 ? 'plato' : 'platos')}${cat === 'milanesas' ? ' · de 1 a 4 personas' : ''}</p></figcaption>`;
     panel.prepend(fig);
   });
 });

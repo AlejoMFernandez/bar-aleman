@@ -254,7 +254,7 @@
         "id": "fetuccini-roquefort",
         "categoria": "pastas",
         "nombre": "Fetuccini al roquefort gratinados",
-        "descripcion": "En fuente de metal, gratinados al horno.",
+        "descripcion": "Gratinados al horno.",
         "precio": 18900,
         "foto": "img/c-fetuccini.webp"
       },
@@ -291,7 +291,7 @@
         "id": "salchichas",
         "categoria": "alemanes",
         "nombre": "Salchichas alemanas con chucrut",
-        "descripcion": "Están en la carta desde los comienzos.",
+        "descripcion": "Con chucrut, a la alemana.",
         "precio": 16900,
         "foto": "img/c-salchichas.webp"
       },
@@ -299,7 +299,7 @@
         "id": "chorizo-aleman",
         "categoria": "alemanes",
         "nombre": "Chorizo alemán",
-        "descripcion": "Para arrancar, con mostaza y pan.",
+        "descripcion": "Con chucrut.",
         "precio": 9900
       },
       {
@@ -356,7 +356,7 @@
         "id": "banana-split",
         "categoria": "postres",
         "nombre": "Banana split",
-        "descripcion": "Tan instagrameable como difícil de terminar.",
+        "descripcion": "Gigante, para compartir.",
         "precio": 11900,
         "foto": "img/c-banana.webp"
       },
@@ -364,7 +364,7 @@
         "id": "chopp",
         "categoria": "bebidas",
         "nombre": "Chopp de cerveza tirada",
-        "descripcion": "Bien fría, como desde 1936.",
+        "descripcion": "Bien fría, como desde 1908.",
         "precio": 6900
       },
       {
@@ -385,10 +385,10 @@
         "id": "gaseosa",
         "categoria": "bebidas",
         "nombre": "Gaseosa",
-        "descripcion": "Línea Coca-Cola, 500 ml.",
+        "descripcion": "Gaseosas de línea, 500 ml.",
         "precio": 4500
       }
     ]
   },
-  "demoVersion": 4
+  "demoVersion": 5
 }
