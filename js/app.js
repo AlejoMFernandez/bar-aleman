@@ -60,7 +60,7 @@
     var a = ahoraBA();
     var f = $('.js-fecha'); if (f) f.textContent = cap(DIAS[a.getDay()]) + ' ' + a.getDate() + ' de ' + MESES[a.getMonth()] + ' de ' + a.getFullYear();
     var y = $('.js-anio'); if (y) y.textContent = 'Año ' + (a.getFullYear() - 1908);
-    var hoyRito = a.getDay() === 1 ? null : a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : null;
+    var hoyRito = a.getDay() === 1 ? null : a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : a.getDate() === 3 && a.getMonth() === 4 ? 'Hoy es el día de la milanesa' : (a.getDate() === 25 && a.getMonth() === 4) || (a.getDate() === 9 && a.getMonth() === 6) ? 'Hoy hay locro y empanadas' : null;
     var ul = $('.diario__hoy');
     if (hoyRito && ul) { var li = ul.children[1]; li.innerHTML = '<b>Noticia del día</b>'; li.appendChild(document.createTextNode(hoyRito)); li.classList.add('noticia'); }
     var es = estadoTexto(a);
@@ -246,9 +246,9 @@
     { id: 'noquis', cuando: 'Cada 29', que: 'Ñoquis caseros', foto: 'img/r-noquis.webp', alt: 'Ñoquis con salsa en cazuela',
       prox: function (d) { var x = new Date(d); for (var i = 0; i < 400; i++) { if (x.getDate() === 29 && x.getDay() !== 1) return x; x.setDate(x.getDate() + 1); } } },
     { id: 'mila', cuando: '3 de mayo', que: 'Día de la milanesa', foto: 'img/r-mila.webp', alt: 'Milanesa gigante con jamón, salsa blanca y papas fritas',
-      prox: function (d) { var x = new Date(d.getFullYear(), 4, 3); if (x < d) x = new Date(d.getFullYear() + 1, 4, 3); return x; } },
+      prox: function (d) { for (var y = d.getFullYear(); y < d.getFullYear() + 8; y++) { var x = new Date(y, 4, 3); if (x >= d && x.getDay() !== 1) return x; } } },
     { id: 'locro', cuando: '25 de mayo y 9 de julio', que: 'Locro y empanadas', foto: 'img/r-locro.webp', alt: 'Locro casero servido con cucharón',
-      prox: function (d) { var c = [new Date(d.getFullYear(), 4, 25), new Date(d.getFullYear(), 6, 9), new Date(d.getFullYear() + 1, 4, 25)]; return c.find(function (x) { return x >= d; }); } }
+      prox: function (d) { for (var y = d.getFullYear(); y < d.getFullYear() + 8; y++) { var c = [new Date(y, 4, 25), new Date(y, 6, 9)].find(function (x) { return x >= d && x.getDay() !== 1; }); if (c) return c; } } }
   ];
   function dias() {
     var fila = $('.js-dias'); if (!fila) return;
@@ -260,6 +260,7 @@
       if (it.dif === 1) return 'Es mañana';
       if (it.r.id === 'puchero') return it.dif > 7 ? 'Vuelve con el frío, en ' + MESES[it.f.getMonth()] : 'Este jueves ' + it.f.getDate();
       if (it.r.id === 'noquis') return 'En ' + it.dif + ' días · el ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
+      if (it.dif > 300) return 'El ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()] + ' de ' + it.f.getFullYear();
       return 'En ' + it.dif + ' días · ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
     }
     var orden = movil.matches ? [prox].concat(lista.filter(function (x) { return x !== prox; })) : lista;
