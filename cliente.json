@@ -306,7 +306,7 @@
         "id": "puchero",
         "categoria": "alemanes",
         "nombre": "Puchero",
-        "descripcion": "Solo los jueves de frío (abril a septiembre). Individual, medio o completo para compartir.",
+        "descripcion": "Solo los jueves de frío (abril a septiembre), por teléfono. Individual, medio o completo para compartir.",
         "precio": null,
         "foto": "img/c-puchero.webp",
         "variantes": [
@@ -390,5 +390,5 @@
       }
     ]
   },
-  "demoVersion": 3
+  "demoVersion": 4
 }
