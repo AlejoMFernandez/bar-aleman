@@ -254,13 +254,14 @@
     var fila = $('.js-dias'); if (!fila) return;
     var a = ahoraBA(); var hoy = new Date(a.getFullYear(), a.getMonth(), a.getDate());
     var lista = RITOS.map(function (r) { var f = r.prox(hoy); return { r: r, f: f, dif: Math.round((f - hoy) / 864e5) }; });
-    var prox = lista.slice().sort(function (x, y) { return x.dif - y.dif; })[0];
+    var PRIO = { locro: 0, mila: 1, noquis: 2, puchero: 3 };
+    var prox = lista.slice().sort(function (x, y) { return x.dif - y.dif || PRIO[x.r.id] - PRIO[y.r.id]; })[0];
     function falta(it) {
       if (it.dif === 0) return 'Es hoy';
       if (it.dif === 1) return 'Es mañana';
       if (it.r.id === 'puchero') return it.dif > 7 ? 'Vuelve con el frío, en ' + MESES[it.f.getMonth()] : 'Este jueves ' + it.f.getDate();
       if (it.r.id === 'noquis') return 'En ' + it.dif + ' días · el ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
-      if (it.dif > 300) return 'El ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()] + ' de ' + it.f.getFullYear();
+      if (it.dif > 300) return ((function (pv) { return pv >= hoy && pv.getDay() === 1; })(new Date(it.f.getFullYear() - 1, it.f.getMonth(), it.f.getDate())) ? 'En ' + (it.f.getFullYear() - 1) + ' cae lunes · vuelve el ' : 'El ') + it.f.getDate() + ' de ' + MESES[it.f.getMonth()] + ' de ' + it.f.getFullYear();
       return 'En ' + it.dif + ' días · ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
     }
     var orden = movil.matches ? [prox].concat(lista.filter(function (x) { return x !== prox; })) : lista;

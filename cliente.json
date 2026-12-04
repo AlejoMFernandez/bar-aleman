@@ -1,393 +1,394 @@
 {
- "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
- "id": "bar-aleman",
- "nombre": "Bar Alemán",
- "pais": "AR",
- "idioma": "es",
- "modo": "demo",
- "whatsapp": "5491128814997",
- "instagram": "baralemandevoto",
- "prefijoPedido": "BA",
- "supabase": {
-  "url": "",
-  "anonKey": ""
- },
- "marca": {
-  "logo": "img/logo.png",
-  "logoPanel": "img/logo-claro.png",
-  "favicon": "img/favicon.png",
-  "logoClaro": "img/logo-claro.png",
-  "isotipo": "img/isotipo.svg",
-  "colores": {
-   "fondo": "#EFE6D2",
-   "superficie": "#F3ECDC",
-   "texto": "#2B1A17",
-   "primario": "#7A1F1F",
-   "acento": "#F2B531",
-   "borde": "#D9CBB0"
+  "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+  "id": "bar-aleman",
+  "nombre": "Bar Alemán",
+  "pais": "AR",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "5491128814997",
+  "instagram": "baralemandevoto",
+  "prefijoPedido": "BA",
+  "supabase": {
+    "url": "",
+    "anonKey": ""
   },
-  "fuentes": {
-   "titulos": "'Sora', sans-serif",
-   "texto": "'Be Vietnam Pro', sans-serif",
-   "googleFonts": "",
-   "css": "css/fuentes.css"
+  "marca": {
+    "logo": "img/logo.png",
+    "logoPanel": "img/logo-claro.png",
+    "favicon": "img/favicon.png",
+    "logoClaro": "img/logo-claro.png",
+    "isotipo": "img/isotipo.svg",
+    "colores": {
+      "fondo": "#EFE6D2",
+      "superficie": "#F3ECDC",
+      "texto": "#2B1A17",
+      "primario": "#7A1F1F",
+      "acento": "#F2B531",
+      "borde": "#D9CBB0"
+    },
+    "fuentes": {
+      "titulos": "'Sora', sans-serif",
+      "texto": "'Be Vietnam Pro', sans-serif",
+      "googleFonts": "",
+      "css": "css/fuentes.css"
+    },
+    "estilo": {
+      "forma": "recta",
+      "sombra": "dura",
+      "borde": "1.5px",
+      "mayusculas": false
+    }
   },
-  "estilo": {
-   "forma": "recta",
-   "sombra": "dura",
-   "borde": "1.5px",
-   "mayusculas": false
-  }
- },
- "modulos": {
-  "carta": true,
-  "carrito": true,
-  "reservas": true,
-  "admin": true,
-  "cartaQR": true
- },
- "horarios": {
-  "lun": [],
-  "mar": [
-   [
-    "12:00",
-    "00:00"
-   ]
-  ],
-  "mie": [
-   [
-    "12:00",
-    "00:00"
-   ]
-  ],
-  "jue": [
-   [
-    "12:00",
-    "00:00"
-   ]
-  ],
-  "vie": [
-   [
-    "12:00",
-    "00:00"
-   ]
-  ],
-  "sab": [
-   [
-    "12:00",
-    "00:00"
-   ]
-  ],
-  "dom": [
-   [
-    "12:00",
-    "00:00"
-   ]
-  ]
- },
- "direccion": "Av. San Martín 5992, Villa Devoto",
- "reservas": {
-  "intervaloMin": 30,
-  "duracionMin": 90,
-  "capacidad": 80,
-  "maxPersonas": 14,
-  "anticipacionMin": 60,
-  "diasAdelante": 30,
-  "ultimoTurnoMin": 90,
-  "cerrados": [],
-  "extras": [
-   {
-    "id": "patio",
-    "label": "Preferimos el patio cervecero"
-   },
-   {
-    "id": "cumple",
-    "label": "Venimos a festejar un cumple"
-   }
-  ]
- },
- "pedidos": {
-  "salidas": [
-   "whatsapp"
-  ],
-  "tipos": [
-   "retiro",
-   "delivery"
-  ],
-  "envio": 0,
-  "minimo": 0,
-  "retiroHoy": {
-   "cadaMin": 15,
-   "prepMin": 30,
-   "asap": true
-  }
- },
- "pagos": {
-  "mercadopago": {
-   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
-   "modo": "sandbox"
-  }
- },
- "cartaQR": {
-  "pedir": false,
-  "estilo": "marca",
-  "textos": {
-   "titulo": "La carta del Alemán"
-  }
- },
- "textos": {
-  "tuPedido": "Para llevar",
-  "verPedido": "Ver mi pedido",
-  "enviarPedido": "Mandá el pedido",
-  "pedidoListo": "¡Listo! Ya está en la cocina",
-  "reservarMesa": "Reservá tu mesa",
-  "confirmarReserva": "Pedir la mesa",
-  "reservaLista": "¡Mesa pedida!",
-  "pedidos": "Comandas",
-  "envio": "Envío (a coordinar)",
-  "carritoVacioSub": "Elegí algo de la carta o estirá una milanesa."
- },
- "carta": {
-  "categorias": [
-   {
-    "id": "milanesas",
-    "nombre": "Milanesas gigantes"
-   },
-   {
-    "id": "pastas",
-    "nombre": "Pastas caseras"
-   },
-   {
-    "id": "alemanes",
-    "nombre": "Alemanes y de olla"
-   },
-   {
-    "id": "postres",
-    "nombre": "Postres de bodegón"
-   },
-   {
-    "id": "bebidas",
-    "nombre": "Para tomar"
-   }
-  ],
-  "productos": [
-   {
-    "id": "mila-napo",
-    "categoria": "milanesas",
-    "nombre": "Milanesa napolitana gigante",
-    "descripcion": "Salsa, jamón, mucho queso y corona de papas soufflé. Se corta con cuchara.",
-    "precio": null,
-    "foto": "img/c-napo.webp",
-    "etiquetas": [
-     "casa"
+  "modulos": {
+    "carta": true,
+    "carrito": true,
+    "reservas": true,
+    "admin": true,
+    "cartaQR": true
+  },
+  "horarios": {
+    "lun": [],
+    "mar": [
+      [
+        "12:00",
+        "00:00"
+      ]
     ],
-    "variantes": [
-     {
-      "id": "p1",
-      "nombre": "Para 1",
-      "precio": 19900
-     },
-     {
-      "id": "p2",
-      "nombre": "Para 2",
-      "precio": 34900
-     },
-     {
-      "id": "p3",
-      "nombre": "Para 3",
-      "precio": 46900
-     },
-     {
-      "id": "p4",
-      "nombre": "Para 4",
-      "precio": 58900
-     }
+    "mie": [
+      [
+        "12:00",
+        "00:00"
+      ]
+    ],
+    "jue": [
+      [
+        "12:00",
+        "00:00"
+      ]
+    ],
+    "vie": [
+      [
+        "12:00",
+        "00:00"
+      ]
+    ],
+    "sab": [
+      [
+        "12:00",
+        "00:00"
+      ]
+    ],
+    "dom": [
+      [
+        "12:00",
+        "00:00"
+      ]
     ]
-   },
-   {
-    "id": "mila-fuga",
-    "categoria": "milanesas",
-    "nombre": "Milanesa fugazzeta gigante",
-    "descripcion": "Queso que se estira, cebolla dorada y papas.",
-    "precio": null,
-    "foto": "img/c-fuga.webp?v=2",
-    "variantes": [
-     {
-      "id": "p1",
-      "nombre": "Para 1",
-      "precio": 21900
-     },
-     {
-      "id": "p2",
-      "nombre": "Para 2",
-      "precio": 36900
-     },
-     {
-      "id": "p3",
-      "nombre": "Para 3",
-      "precio": 48900
-     },
-     {
-      "id": "p4",
-      "nombre": "Para 4",
-      "precio": 60900
-     }
+  },
+  "direccion": "Av. San Martín 5992, Villa Devoto",
+  "reservas": {
+    "intervaloMin": 30,
+    "duracionMin": 90,
+    "capacidad": 80,
+    "maxPersonas": 14,
+    "anticipacionMin": 60,
+    "diasAdelante": 30,
+    "ultimoTurnoMin": 90,
+    "cerrados": [],
+    "extras": [
+      {
+        "id": "patio",
+        "label": "Preferimos el patio cervecero"
+      },
+      {
+        "id": "cumple",
+        "label": "Venimos a festejar un cumple"
+      }
     ]
-   },
-   {
-    "id": "fucciles-roquefort",
-    "categoria": "pastas",
-    "nombre": "Fucciles al roquefort",
-    "descripcion": "Caseros, con salsa de roquefort bien cremosa.",
-    "precio": 17900,
-    "foto": "img/c-fucciles.webp"
-   },
-   {
-    "id": "fetuccini-scarparo",
-    "categoria": "pastas",
-    "nombre": "Fetuccini con salsa scarparo",
-    "descripcion": "Amasados en casa, con la scarparo de siempre.",
-    "precio": 16900,
-    "foto": "img/c-scarparo.webp"
-   },
-   {
-    "id": "fetuccini-roquefort",
-    "categoria": "pastas",
-    "nombre": "Fetuccini al roquefort gratinados",
-    "descripcion": "En fuente de metal, gratinados al horno.",
-    "precio": 18900,
-    "foto": "img/c-fetuccini.webp"
-   },
-   {
-    "id": "lasana",
-    "categoria": "pastas",
-    "nombre": "Lasaña a la napolitana",
-    "descripcion": "Capas de pasta, jamón, muzzarella y salsa. La porción es enorme.",
-    "precio": 18900,
-    "foto": "img/c-lasana.webp",
-    "etiquetas": [
-     "casa"
+  },
+  "pedidos": {
+    "salidas": [
+      "whatsapp"
+    ],
+    "tipos": [
+      "retiro",
+      "delivery"
+    ],
+    "envio": 0,
+    "minimo": 0,
+    "retiroHoy": {
+      "cadaMin": 15,
+      "prepMin": 30,
+      "asap": true
+    }
+  },
+  "pagos": {
+    "mercadopago": {
+      "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+      "modo": "sandbox"
+    }
+  },
+  "cartaQR": {
+    "pedir": false,
+    "estilo": "marca",
+    "textos": {
+      "titulo": "La carta del Alemán"
+    }
+  },
+  "textos": {
+    "tuPedido": "Para llevar",
+    "verPedido": "Ver mi pedido",
+    "enviarPedido": "Mandá el pedido",
+    "pedidoListo": "¡Listo! Ya está en la cocina",
+    "reservarMesa": "Reservá tu mesa",
+    "confirmarReserva": "Pedir la mesa",
+    "reservaLista": "¡Mesa pedida!",
+    "pedidos": "Comandas",
+    "envio": "Envío (a coordinar)",
+    "carritoVacioSub": "Elegí algo de la carta o estirá una milanesa."
+  },
+  "carta": {
+    "categorias": [
+      {
+        "id": "milanesas",
+        "nombre": "Milanesas gigantes"
+      },
+      {
+        "id": "pastas",
+        "nombre": "Pastas caseras"
+      },
+      {
+        "id": "alemanes",
+        "nombre": "Alemanes y de olla"
+      },
+      {
+        "id": "postres",
+        "nombre": "Postres de bodegón"
+      },
+      {
+        "id": "bebidas",
+        "nombre": "Para tomar"
+      }
+    ],
+    "productos": [
+      {
+        "id": "mila-napo",
+        "categoria": "milanesas",
+        "nombre": "Milanesa napolitana gigante",
+        "descripcion": "Salsa, jamón, mucho queso y corona de papas soufflé. Se corta con cuchara.",
+        "precio": null,
+        "foto": "img/c-napo.webp",
+        "etiquetas": [
+          "casa"
+        ],
+        "variantes": [
+          {
+            "id": "p1",
+            "nombre": "Para 1",
+            "precio": 19900
+          },
+          {
+            "id": "p2",
+            "nombre": "Para 2",
+            "precio": 34900
+          },
+          {
+            "id": "p3",
+            "nombre": "Para 3",
+            "precio": 46900
+          },
+          {
+            "id": "p4",
+            "nombre": "Para 4",
+            "precio": 58900
+          }
+        ]
+      },
+      {
+        "id": "mila-fuga",
+        "categoria": "milanesas",
+        "nombre": "Milanesa fugazzeta gigante",
+        "descripcion": "Queso que se estira, cebolla dorada y papas.",
+        "precio": null,
+        "foto": "img/c-fuga.webp?v=2",
+        "variantes": [
+          {
+            "id": "p1",
+            "nombre": "Para 1",
+            "precio": 21900
+          },
+          {
+            "id": "p2",
+            "nombre": "Para 2",
+            "precio": 36900
+          },
+          {
+            "id": "p3",
+            "nombre": "Para 3",
+            "precio": 48900
+          },
+          {
+            "id": "p4",
+            "nombre": "Para 4",
+            "precio": 60900
+          }
+        ]
+      },
+      {
+        "id": "fucciles-roquefort",
+        "categoria": "pastas",
+        "nombre": "Fucciles al roquefort",
+        "descripcion": "Caseros, con salsa de roquefort bien cremosa.",
+        "precio": 17900,
+        "foto": "img/c-fucciles.webp"
+      },
+      {
+        "id": "fetuccini-scarparo",
+        "categoria": "pastas",
+        "nombre": "Fetuccini con salsa scarparo",
+        "descripcion": "Amasados en casa, con la scarparo de siempre.",
+        "precio": 16900,
+        "foto": "img/c-scarparo.webp"
+      },
+      {
+        "id": "fetuccini-roquefort",
+        "categoria": "pastas",
+        "nombre": "Fetuccini al roquefort gratinados",
+        "descripcion": "En fuente de metal, gratinados al horno.",
+        "precio": 18900,
+        "foto": "img/c-fetuccini.webp"
+      },
+      {
+        "id": "lasana",
+        "categoria": "pastas",
+        "nombre": "Lasaña a la napolitana",
+        "descripcion": "Capas de pasta, jamón, muzzarella y salsa. La porción es enorme.",
+        "precio": 18900,
+        "foto": "img/c-lasana.webp",
+        "etiquetas": [
+          "casa"
+        ]
+      },
+      {
+        "id": "noquis",
+        "categoria": "pastas",
+        "nombre": "Ñoquis caseros",
+        "descripcion": "Con la salsa que elijas. El 29 no se negocian.",
+        "precio": 14900
+      },
+      {
+        "id": "goulash",
+        "categoria": "alemanes",
+        "nombre": "Goulash de lomo con ñoquis",
+        "descripcion": "El plato más típico de la casa, en cazuela.",
+        "precio": 22900,
+        "foto": "img/c-goulash.webp",
+        "etiquetas": [
+          "casa"
+        ]
+      },
+      {
+        "id": "salchichas",
+        "categoria": "alemanes",
+        "nombre": "Salchichas alemanas con chucrut",
+        "descripcion": "Están en la carta desde los comienzos.",
+        "precio": 16900,
+        "foto": "img/c-salchichas.webp"
+      },
+      {
+        "id": "chorizo-aleman",
+        "categoria": "alemanes",
+        "nombre": "Chorizo alemán",
+        "descripcion": "Para arrancar, con mostaza y pan.",
+        "precio": 9900
+      },
+      {
+        "id": "puchero",
+        "categoria": "alemanes",
+        "nombre": "Puchero",
+        "descripcion": "Solo los jueves de frío (abril a septiembre). Individual, medio o completo para compartir.",
+        "precio": null,
+        "foto": "img/c-puchero.webp",
+        "variantes": [
+          {
+            "id": "ind",
+            "nombre": "Individual",
+            "precio": 18900
+          },
+          {
+            "id": "medio",
+            "nombre": "½ puchero",
+            "precio": 27900
+          },
+          {
+            "id": "comp",
+            "nombre": "Completo",
+            "precio": 39900
+          }
+        ],
+        "demoPedidos": false
+      },
+      {
+        "id": "flan",
+        "categoria": "postres",
+        "nombre": "Flan mixto casero",
+        "descripcion": "Con dulce de leche y crema, como corresponde.",
+        "precio": 7900,
+        "foto": "img/c-flan.webp"
+      },
+      {
+        "id": "budin",
+        "categoria": "postres",
+        "nombre": "Budín de pan",
+        "descripcion": "Con mucho dulce de leche y crema.",
+        "precio": 7900,
+        "foto": "img/c-budin.webp"
+      },
+      {
+        "id": "brownie",
+        "categoria": "postres",
+        "nombre": "Brownie",
+        "descripcion": "Con salsa de chocolate.",
+        "precio": 8500,
+        "foto": "img/c-brownie.webp"
+      },
+      {
+        "id": "banana-split",
+        "categoria": "postres",
+        "nombre": "Banana split",
+        "descripcion": "Tan instagrameable como difícil de terminar.",
+        "precio": 11900,
+        "foto": "img/c-banana.webp"
+      },
+      {
+        "id": "chopp",
+        "categoria": "bebidas",
+        "nombre": "Chopp de cerveza tirada",
+        "descripcion": "Bien fría, como desde 1936.",
+        "precio": 6900
+      },
+      {
+        "id": "pinta",
+        "categoria": "bebidas",
+        "nombre": "Pinta de cerveza tirada",
+        "descripcion": "Rubia o negra.",
+        "precio": 8900
+      },
+      {
+        "id": "vino-casa",
+        "categoria": "bebidas",
+        "nombre": "Vino de la casa",
+        "descripcion": "Botella. Tinto o blanco.",
+        "precio": 14900
+      },
+      {
+        "id": "gaseosa",
+        "categoria": "bebidas",
+        "nombre": "Gaseosa",
+        "descripcion": "Línea Coca-Cola, 500 ml.",
+        "precio": 4500
+      }
     ]
-   },
-   {
-    "id": "noquis",
-    "categoria": "pastas",
-    "nombre": "Ñoquis caseros",
-    "descripcion": "Con la salsa que elijas. El 29 no se negocian.",
-    "precio": 14900
-   },
-   {
-    "id": "goulash",
-    "categoria": "alemanes",
-    "nombre": "Goulash de lomo con ñoquis",
-    "descripcion": "El plato más típico de la casa, en cazuela.",
-    "precio": 22900,
-    "foto": "img/c-goulash.webp",
-    "etiquetas": [
-     "casa"
-    ]
-   },
-   {
-    "id": "salchichas",
-    "categoria": "alemanes",
-    "nombre": "Salchichas alemanas con chucrut",
-    "descripcion": "Están en la carta desde los comienzos.",
-    "precio": 16900,
-    "foto": "img/c-salchichas.webp"
-   },
-   {
-    "id": "chorizo-aleman",
-    "categoria": "alemanes",
-    "nombre": "Chorizo alemán",
-    "descripcion": "Para arrancar, con mostaza y pan.",
-    "precio": 9900
-   },
-   {
-    "id": "puchero",
-    "categoria": "alemanes",
-    "nombre": "Puchero",
-    "descripcion": "Los jueves de frío. Individual, medio o completo para compartir.",
-    "precio": null,
-    "foto": "img/c-puchero.webp",
-    "variantes": [
-     {
-      "id": "ind",
-      "nombre": "Individual",
-      "precio": 18900
-     },
-     {
-      "id": "medio",
-      "nombre": "½ puchero",
-      "precio": 27900
-     },
-     {
-      "id": "comp",
-      "nombre": "Completo",
-      "precio": 39900
-     }
-    ]
-   },
-   {
-    "id": "flan",
-    "categoria": "postres",
-    "nombre": "Flan mixto casero",
-    "descripcion": "Con dulce de leche y crema, como corresponde.",
-    "precio": 7900,
-    "foto": "img/c-flan.webp"
-   },
-   {
-    "id": "budin",
-    "categoria": "postres",
-    "nombre": "Budín de pan",
-    "descripcion": "Con mucho dulce de leche y crema.",
-    "precio": 7900,
-    "foto": "img/c-budin.webp"
-   },
-   {
-    "id": "brownie",
-    "categoria": "postres",
-    "nombre": "Brownie",
-    "descripcion": "Con salsa de chocolate.",
-    "precio": 8500,
-    "foto": "img/c-brownie.webp"
-   },
-   {
-    "id": "banana-split",
-    "categoria": "postres",
-    "nombre": "Banana split",
-    "descripcion": "Tan instagrameable como difícil de terminar.",
-    "precio": 11900,
-    "foto": "img/c-banana.webp"
-   },
-   {
-    "id": "chopp",
-    "categoria": "bebidas",
-    "nombre": "Chopp de cerveza tirada",
-    "descripcion": "Bien fría, como desde 1936.",
-    "precio": 6900
-   },
-   {
-    "id": "pinta",
-    "categoria": "bebidas",
-    "nombre": "Pinta de cerveza tirada",
-    "descripcion": "Rubia o negra.",
-    "precio": 8900
-   },
-   {
-    "id": "vino-casa",
-    "categoria": "bebidas",
-    "nombre": "Vino de la casa",
-    "descripcion": "Botella. Tinto o blanco.",
-    "precio": 14900
-   },
-   {
-    "id": "gaseosa",
-    "categoria": "bebidas",
-    "nombre": "Gaseosa",
-    "descripcion": "Línea Coca-Cola, 500 ml.",
-    "precio": 4500
-   }
-  ]
- },
- "demoVersion": 2
+  },
+  "demoVersion": 3
 }
