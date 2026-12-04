@@ -15,7 +15,7 @@ const ESTRELLAS = {
 function template(p, ctx) {
   const foto = p.foto
     ? `<div class="it-foto"><img src="${esc(ctx.asset(p.foto))}" width="84" height="84" loading="lazy" decoding="async" alt=""></div>`
-    : `<div class="it-foto it-foto--vacia" aria-hidden="true">${esc(p.nombre.charAt(0))}</div>`;
+    : '';
   const vs = (p.variantes || []).filter((v) => v && v.precio != null);
   if (vs.length) {
     const def = vs[Math.min(1, vs.length - 1)];

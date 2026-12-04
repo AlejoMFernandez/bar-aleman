@@ -136,8 +136,11 @@
         pw = Math.min(w * 0.84, (area - 8) / 0.95, 560);
         cx = w / 2; cy = area / 2 + pw * 0.1;
       } else {
-        pw = Math.min(h * 0.98, w * 0.58, 1000);
-        cx = Math.min(w * 0.46, w - 352 - pw * 0.18); cy = h * 0.52;
+        // la etiqueta va siempre al costado de la milanesa grande: nunca pisa el plato ni el tirador
+        pw = Math.min(h * 0.9, (w - 352 - 72) / 1.22, 980);
+        var total = pw * 0.72 + pw * 0.5 + 72 + 352;
+        cx = Math.max(pw * 0.72, (w - total) / 2 + pw * 0.72); cy = h * 0.5;
+        esc.style.setProperty('--tagx', (cx + pw * 0.5 + 72) + 'px');
       }
       esc.style.setProperty('--pw', pw + 'px');
       esc.style.setProperty('--ph', pw * 0.69 + 'px');
@@ -234,7 +237,9 @@
     function falta(it) {
       if (it.dif === 0) return 'Es hoy';
       if (it.dif === 1) return 'Es mañana';
-      return 'En ' + it.dif + ' días · ' + DIAS[it.f.getDay()] + ' ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
+      if (it.r.id === 'puchero') return it.dif > 7 ? 'Vuelve con el frío, en ' + MESES[it.f.getMonth()] : 'Este jueves ' + it.f.getDate();
+      if (it.r.id === 'noquis') return 'En ' + it.dif + ' días · el ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
+      return 'En ' + it.dif + ' días · ' + it.f.getDate() + ' de ' + MESES[it.f.getMonth()];
     }
     var orden = movil.matches ? [prox].concat(lista.filter(function (x) { return x !== prox; })) : lista;
     fila.innerHTML = orden.map(function (it) {
@@ -262,9 +267,9 @@
     var vis = {};
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { vis[en.target.id] = en.intersectionRatio > 0.12; });
-      html.classList.toggle('pill-off', movil.matches && (vis.inicio || vis.milanesometro));
+      html.classList.toggle('pill-off', !!vis.inicio || (movil.matches && (vis.milanesometro || vis.carta)));
     }, { threshold: [0, 0.12, 0.5] });
-    ['inicio', 'milanesometro'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    ['inicio', 'milanesometro', 'carta'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
   try { pildora(); } catch (e) { console.error(e); }
   try { fechaYEstado(); } catch (e) { console.error(e); }
