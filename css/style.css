@@ -375,3 +375,5 @@ html.sin-js .sv{opacity:1;transform:none}
 .kit-pop__title{font-family:var(--t)!important;font-weight:800!important;letter-spacing:-.02em;color:var(--bordo)}
 .kit-pop__head{border-bottom:3px double var(--bordo)}
 .kit-pop .kit-btn:not(.kit-btn--ghost):not(.kit-btn--sm){border-radius:0!important;background:var(--bordo)!important;color:var(--crema)!important;border-color:var(--bordo)!important;font-family:var(--t)!important;font-weight:700;box-shadow:3px 4px 0 rgba(43,26,23,.28);transform:rotate(-.8deg)}
+
+@media (min-width:900px) and (min-height:881px){.prensa--hist{display:none}}

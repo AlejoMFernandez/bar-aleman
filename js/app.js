@@ -60,7 +60,7 @@
     var a = ahoraBA();
     var f = $('.js-fecha'); if (f) f.textContent = cap(DIAS[a.getDay()]) + ' ' + a.getDate() + ' de ' + MESES[a.getMonth()] + ' de ' + a.getFullYear();
     var y = $('.js-anio'); if (y) y.textContent = 'Año ' + (a.getFullYear() - 1908);
-    var hoyRito = a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : null;
+    var hoyRito = a.getDay() === 1 ? null : a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : null;
     var ul = $('.diario__hoy');
     if (hoyRito && ul) { var li = ul.children[1]; li.innerHTML = '<b>Noticia del día</b>'; li.appendChild(document.createTextNode(hoyRito)); li.classList.add('noticia'); }
     var es = estadoTexto(a);
@@ -244,7 +244,7 @@
     { id: 'puchero', cuando: 'Los jueves de frío', que: 'Puchero', foto: 'img/r-puchero.webp', alt: 'Cazuela de puchero con choclo',
       prox: function (d) { var x = new Date(d); for (var i = 0; i < 400; i++) { var m = x.getMonth(); if (x.getDay() === 4 && m >= 3 && m <= 8) return x; x.setDate(x.getDate() + 1); } } },
     { id: 'noquis', cuando: 'Cada 29', que: 'Ñoquis caseros', foto: 'img/r-noquis.webp', alt: 'Ñoquis con salsa en cazuela',
-      prox: function (d) { var x = new Date(d); for (var i = 0; i < 70; i++) { if (x.getDate() === 29) return x; x.setDate(x.getDate() + 1); } } },
+      prox: function (d) { var x = new Date(d); for (var i = 0; i < 400; i++) { if (x.getDate() === 29 && x.getDay() !== 1) return x; x.setDate(x.getDate() + 1); } } },
     { id: 'mila', cuando: '3 de mayo', que: 'Día de la milanesa', foto: 'img/r-mila.webp', alt: 'Milanesa gigante con jamón, salsa blanca y papas fritas',
       prox: function (d) { var x = new Date(d.getFullYear(), 4, 3); if (x < d) x = new Date(d.getFullYear() + 1, 4, 3); return x; } },
     { id: 'locro', cuando: '25 de mayo y 9 de julio', que: 'Locro y empanadas', foto: 'img/r-locro.webp', alt: 'Locro casero servido con cucharón',
@@ -267,7 +267,7 @@
       var p = it === prox;
       return '<article class="placa' + (p ? ' es-prox' : '') + '" role="listitem">' +
         '<div class="placa__foto"><img src="' + it.r.foto + '" width="640" height="800" loading="lazy" decoding="async" alt="' + it.r.alt + '"></div>' +
-        '<div class="placa__txt"><span class="placa__sello">Lo próximo</span><p class="placa__cuando">' + it.r.cuando + '</p><p class="placa__que">' + it.r.que + '</p>' +
+        '<div class="placa__txt"><span class="placa__sello">' + (it.dif === 0 ? 'Hoy' : 'Lo próximo') + '</span><p class="placa__cuando">' + it.r.cuando + '</p><p class="placa__que">' + it.r.que + '</p>' +
         '<p class="placa__falta">' + falta(it) + '</p></div></article>';
     }).join('');
     var px = $('.js-prox');
