@@ -62,7 +62,7 @@
     var y = $('.js-anio'); if (y) y.textContent = 'Año ' + (a.getFullYear() - 1908);
     var hoyRito = a.getDay() === 4 && a.getMonth() >= 3 && a.getMonth() <= 8 ? 'Hoy es jueves: hay puchero' : a.getDate() === 29 ? 'Hoy es 29: hay ñoquis' : null;
     var ul = $('.diario__hoy');
-    if (hoyRito && ul) { var li = document.createElement('li'); li.innerHTML = '<b>Noticia del día</b>'; li.appendChild(document.createTextNode(hoyRito)); ul.prepend(li); }
+    if (hoyRito && ul) { var li = ul.children[1]; li.innerHTML = '<b>Noticia del día</b>'; li.appendChild(document.createTextNode(hoyRito)); li.classList.add('noticia'); }
     var es = estadoTexto(a);
     var e = $('.js-estado'); if (e) { e.classList.toggle('cerrado', !es.ab); e.lastChild.textContent = ' ' + es.t; }
     var e2 = $('.js-estado2'); if (e2) { e2.classList.toggle('cerrado', !es.ab); $('span', e2).textContent = es.t; }
